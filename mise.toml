@@ -50,7 +50,6 @@ min_version = "2026.11.0"
 "brew-cask:codex" = "latest"
 "brew-cask:discord" = "latest"
 "brew-cask:figma" = "latest"
-"brew-cask:font-jetbrains-maple-mono" = "latest" # Zedのエディタとターミナルのフォント
 "brew-cask:gcloud-cli" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:google-drive" = "latest"
@@ -201,4 +200,20 @@ run = [
   "ls -d /Applications/*280* >/dev/null 2>&1 || open 'macappstore://itunes.apple.com/app/id1071235820'",
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
   "cd ~ && mise install",
+  { task = "soroemono" },
 ]
+
+# ZedのフォントSOROEMONOはHomebrewにないので、Releasesのzipを検証して~/Library/Fontsに置く。
+# 版を上げるときはversionとsha256を書き換える
+[tasks.soroemono]
+env = { version = "2.0.0", sha256 = "b137decc684a1dcb1921ad7b38e6b4acf54ba95c2e9b4b451c312045a5f01043" }
+run = """
+marker=~/Library/Fonts/.soroemono-version
+[ "$(cat "$marker" 2>/dev/null)" = "$version" ] && exit 0
+tmp=$(mktemp -d)
+curl -fsSL -o "$tmp/s.zip" "https://github.com/qrac/soroemono/releases/download/$version/SOROEMONO_v$version.zip"
+echo "$sha256  $tmp/s.zip" | shasum -a 256 -c -
+unzip -oqj "$tmp/s.zip" 'SOROEMONO-*.ttf' -d ~/Library/Fonts
+echo "$version" > "$marker"
+rm -rf "$tmp"
+"""
