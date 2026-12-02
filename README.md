@@ -16,39 +16,38 @@
 | `lib/`                 | Terminal.appのIcebergプロファイル、dockerの設定                                                                                                                                                          |
 | `.luarc.json`          | Zedなどでnvimの設定を開いたときのlua-language-serverの設定                                                                                                                                               |
 
-## 新しいマシンで
+## 導入
 
-先にiCloudとApp Storeにサインインしておく（iCloudは非公開の設定の同期、App Storeはmasでのインストールに使う）。
+先にiCloudとApp Storeにサインインしておく。
+iCloudは非公開の設定の同期、App Storeはmasでのインストールに使う。
 
 ```console
 zsh -c "$(curl -fsSL https://raw.githubusercontent.com/geta6/dotfiles/main/bin/setup)"
 ```
 
-リポジトリが非公開のうちはraw URLを認証なしで取れないので、`gh auth login`で認証してcloneしてから`./bin/setup`を実行する。
+`bin/setup`はmiseが入るまでの手順（Homebrew、mise、clone、`mise trust`、非公開の設定のリンク）だけを受け持つ。
+`mise bootstrap --dry-run`で変わる内容を見せてから適用する。
+冪等性を保つ。
+パッケージや設定の中身は`mise.toml`だけに書く。
 
-`bin/setup`はmiseが入るまでの手順（Homebrew、mise、clone、`mise trust`、非公開の設定のリンク）だけを受け持ち、`mise bootstrap --dry-run`で変わる内容を見せてから適用する。何度実行しても同じ結果になる。パッケージや設定の中身は`mise.toml`だけに書く。
+## 非公開設定
 
-## 非公開の設定
-
-このリポジトリは公開できる状態に保ち、公開しない設定はリポジトリの外に置く。置き場所はiCloud Driveの`Mise/`で、リポジトリの`mise.local.toml`（gitの管理外）をそこの`mise.local.toml`へのシンボリックリンクにする。
+公開しない設定はリポジトリの外、iCloud Driveの`Mise/`に置く。
 
 ```console
 ln -s ~/Library/Mobile\ Documents/com~apple~CloudDocs/Mise/mise.local.toml mise.local.toml
 mise trust mise.local.toml
 ```
 
-| iCloudのMise      | リンク先                                                                          |
-| ----------------- | --------------------------------------------------------------------------------- |
-| `gitconfig.local` | `~/.config/git/config.local`（`src/git/config`がincludeする。なければ無視される） |
-| `ssh/*.conf`      | `~/.ssh/config.d/*.conf`（`src/ssh/config`がIncludeする）。秘密鍵は置かない       |
-
-リンクがなければ公開分だけが適用される。
+もしリンク先が存在しなければ公開分だけ適用される。
 
 ## ふだんの更新
 
-- 設定を変えたら`mise bootstrap`（設定ファイルだけなら`mise dot apply`）
+- 設定を変えたら`mise bootstrap`する（設定ファイルだけなら`mise dot apply`）
 - 状態の確認は`mise bootstrap status`、`mise dot status`
-- `mise.toml`から消したパッケージやmacOSの設定は、miseが元に戻さないので手で消す
-- Zedとghの設定を変えるときは、リポジトリのファイルを直す。リポジトリにあるキーを画面で変えても、次の適用でリポジトリの値に戻る
+- `mise.toml`から消したパッケージやmacOSの設定は手で消す
+- Zedとghの設定を変えるときはリポジトリのファイルを直す
+  - リポジトリにあるキーを画面で変えても次のmise適用で戻っちゃう
 - htopの設定を画面で変えたら、変えた項目を`src/htop/htoprc`に写す
-- nvimのプラグインは`:PackUpdate`で更新し、`nvim-pack-lock.json`の差分をコミットする。更新があれば1日1回通知される（`:PackCheck`で今すぐ確かめる）
+- nvimのプラグインは`:PackUpdate`で更新し、`nvim-pack-lock.json`の差分をコミットする
+  - 更新があれば1日1回通知される（`:PackCheck`で今すぐ確かめる）
