@@ -25,7 +25,7 @@
 		"biome": true
 	},
 	"ui_font_size": 16,
-	"buffer_font_family": "PlemolJP35 Console NF",
+	"buffer_font_family": "JetBrains Maple Mono",
 	"buffer_font_size": 11,
 	"buffer_line_height": "comfortable",
 
@@ -53,7 +53,7 @@
 
 	// Panels / terminal
 	"project_panel": { "dock": "left" },
-	"terminal": { "font_family": "PlemolJP35 Console NF" },
+	"terminal": { "font_family": "JetBrains Maple Mono" },
 
 	// AI
 	"agent": {
