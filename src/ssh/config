@@ -1,8 +1,8 @@
 # ssh の設定（~/.ssh/config にリンクする）
 # 同じ項目は先に読んだ値が使われるので、ホストごとの設定を先に読み、全体の既定値は最後に置く
 
-# ホストごとの設定（iCloud の Mise/ssh から1ファイルずつリンクする）
-Include conf.d/*
+# ホストごとの設定（iCloud の Mise/ssh から1ファイルずつリンクする）。*.conf だけを読む
+Include config.d/*.conf
 # colima の VM への接続（colima が作る）
 Include ~/.colima/ssh_config
 
