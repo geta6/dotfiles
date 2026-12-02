@@ -1,0 +1,20 @@
+{
+  "plugins": {
+    "gitsigns.nvim": {
+      "rev": "8ea60d7e3a4379bc1700231d4e5c8869175a6967",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "iceberg.vim": {
+      "rev": "23835d5ed696436f716cbfdb56a93a7850fe3b18",
+      "src": "https://github.com/cocopon/iceberg.vim"
+    },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
+    "nvim-lspconfig": {
+      "rev": "f3734e9e8c25ca94196296d53d3bc861057a1582",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    }
+  }
+}
