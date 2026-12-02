@@ -11,8 +11,10 @@ PRIVATE="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Mise/mise.local.toml
 eval "$(/opt/homebrew/bin/brew shellenv)"
 (( $+commands[mise] )) || brew install mise
 
+# cloneは認証の要らないHTTPSで行い、pushだけSSHにする
 [[ -d $DIR/.git ]] || git clone $REPO $DIR
 cd $DIR
+git remote set-url --push origin git@github.com:geta6/dotfiles.git
 mise trust
 
 # iCloudに非公開の設定があればリンクする（なければ公開分だけを適用する）
