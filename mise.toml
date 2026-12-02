@@ -33,6 +33,7 @@ min_version = "2026.11.0"
 "brew:tig" = "latest"
 "brew:trash" = "latest"
 "brew:unar" = "latest"
+"brew:zoxide" = "latest"
 
 # コンテナ（colima）
 "brew:colima" = "latest"
