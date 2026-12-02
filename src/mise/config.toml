@@ -1,0 +1,7 @@
+# グローバルなツール（~/.config/mise/config.toml にリンクする）
+[tools]
+node = "lts"
+pnpm = "latest"
+# nvim の LSP（ts_ls）が使う
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"

@@ -1,0 +1,5 @@
+.DS_Store
+env*
+src/nvim/lazy-lock.json
+# 非公開の設定は iCloud の Mise にあり、mise.local.toml はそこへのリンク
+mise.local.toml

@@ -1,0 +1,13 @@
+# ripgrep の設定（~/.config/ripgrep/config にリンクし、RIPGREP_CONFIG_PATH で読ませる）
+# 1行に1つの引数を書く。.gitignore・隠しファイル・バイナリは rg の既定で除外される
+
+# ag と同じく、小文字だけなら大文字小文字を区別しない
+--smart-case
+
+# git リポジトリの外でも node_modules やロックファイルを検索しない
+--glob=!node_modules/
+--glob=!package-lock.json
+--glob=!yarn.lock
+--glob=!pnpm-lock.yaml
+--glob=!*.min.js
+--glob=!*.min.css
