@@ -13,7 +13,7 @@
 
 	// Appearance
 	"theme": {
-		"mode": "system",
+		"mode": "dark",
 		"light": "Iceberg Light",
 		"dark": "Iceberg Dark"
 	},
