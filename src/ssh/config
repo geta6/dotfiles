@@ -1,9 +1,16 @@
+# ssh の設定（~/.ssh/config にリンクする）
+# 同じ項目は先に読んだ値が使われるので、ホストごとの設定を先に読み、全体の既定値は最後に置く
+
+# ホストごとの設定（iCloud の Mise/ssh から1ファイルずつリンクする）
 Include conf.d/*
+# colima の VM への接続（colima が作る）
 Include ~/.colima/ssh_config
 
 Host *
+  # 鍵のパスフレーズを macOS のキーチェーンに保存し、ssh-agent に自動で登録する
+  # UseKeychain は Apple の ssh だけの項目なので、ほかの ssh で読んでもエラーにしない
+  IgnoreUnknown UseKeychain
+  UseKeychain yes
+  AddKeysToAgent yes
   # 初めてのホストの鍵は自動で登録し、登録済みの鍵が変わったら接続を拒否する
   StrictHostKeyChecking accept-new
-  IgnoreUnknown UseKeychain,AddKeysToAgent
-  AddKeysToAgent yes
-  UseKeychain yes
