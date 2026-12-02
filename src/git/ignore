@@ -1,4 +1,4 @@
-# どのリポジトリでも無視するファイル（~/.config/git/ignore にリンクする。git が既定で読む場所）
-# macOS が作るファイル
+# どのリポジトリでも無視するファイル（~/.config/git/ignoreにリンクする。gitが既定で読む場所）
+# macOSが作るファイル
 .DS_Store
 .Apple*

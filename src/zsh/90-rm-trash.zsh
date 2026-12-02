@@ -1,7 +1,7 @@
-# rm をゴミ箱送りにする（対話中のシェルだけ。スクリプトや sudo rm は本物の rm のまま）。
-# rm のオプション（-r -f -rf -i -v など）は trash に渡さない。trash は -rf を受け付けないため。
-# -f のときは rm と同じく、存在しないものは黙って飛ばして 0 を返す。
-# trash が入っていなければ何もしない（60-aliases.zsh の rm=grm も外して素の rm にする）。
+# rmをゴミ箱送りにする（対話中のシェルだけ。スクリプトやsudo rmは本物のrmのまま）。
+# rmのオプション（-r -f -rf -i -vなど）はtrashに渡さない。trashは -rfを受け付けないため。
+# -fのときはrmと同じく、存在しないものは黙って飛ばして0を返す。
+# trashが入っていなければ何もしない（60-aliases.zshのrm=grmも外して素のrmにする）。
 unalias rm 2>/dev/null
 (( $+commands[trash] )) || return 0
 
@@ -14,7 +14,7 @@ rm() {
     elif (( ! ended )) && [[ $arg == -* ]]; then
       [[ $arg == *f* ]] && force=1
     else
-      # 「-」で始まるファイル名を、trash がオプションと取り違えないようにする
+      # 「-」で始まるファイル名を、trashがオプションと取り違えないようにする
       [[ $arg == -* ]] && arg="./$arg"
       files+=("$arg")
     fi

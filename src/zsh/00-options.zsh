@@ -8,7 +8,7 @@ setopt inc_append_history
 setopt hist_ignore_dups
 setopt hist_ignore_space
 
-# ディレクトリ名だけで cd する
+# ディレクトリ名だけでcdする
 setopt auto_cd
-# ^S / ^Q で端末を止めない（^Q は 80-zle.zsh で使う）
+# ^S / ^Qで端末を止めない（^Qは80-zle.zshで使う）
 setopt no_flow_control

@@ -1,2 +1,2 @@
-# zoxide（よく行くディレクトリへ z で移動する）。補完を使うので compinit の後に読む
+# zoxide（よく行くディレクトリへzで移動する）。補完を使うのでcompinitの後に読む
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"

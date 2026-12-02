@@ -1,19 +1,19 @@
 onboarding = false
-# herdr の設定（~/.config/herdr/config.toml にリンクする）
-# 既定値の一覧は `herdr --default-config`。書き換えたら prefix+shift+r で読み直す
+# herdrの設定（~/.config/herdr/config.tomlにリンクする）
+# 既定値の一覧は`herdr --default-config`。書き換えたらprefix+shift+rで読み直す
 
 [keys]
-# 以前使っていた tmux と同じく ctrl+a。行頭へ移動したいときは ctrl+a を2回押す
+# 以前使っていたtmuxと同じくctrl+a。行頭へ移動したいときはctrl+aを2回押す
 prefix = "ctrl+a"
-# tmux の ^v（左右に分割）と ^s（上下に分割）も残す。herdr は Vim と同じ呼び方で、左右の分割が split_vertical
+# tmuxの ^v（左右に分割）と ^s（上下に分割）も残す。herdrはVimと同じ呼び方で、左右の分割がsplit_vertical
 split_vertical = ["prefix+v", "prefix+ctrl+v"]
 split_horizontal = ["prefix+minus", "prefix+ctrl+s"]
-# ペインの移動は prefix のあと h/j/k/l か矢印キー（既定は h/j/k/l だけなので矢印を足す）
+# ペインの移動はprefixのあとh/j/k/lか矢印キー（既定はh/j/k/lだけなので矢印を足す）
 focus_pane_left = ["prefix+h", "prefix+left"]
 focus_pane_down = ["prefix+j", "prefix+down"]
 focus_pane_up = ["prefix+k", "prefix+up"]
 focus_pane_right = ["prefix+l", "prefix+right"]
-# 大きさの変更は prefix+r のあと h/j/k/l（既定値）
+# 大きさの変更はprefix+rのあとh/j/k/l（既定値）
 
 [theme]
 # Iceberg（dark）の色を、近い組み込みテーマの上に重ねる
@@ -41,12 +41,12 @@ teal = "#89b8c2"
 peach = "#e2a478"
 
 [ui]
-# タブバーの位置や中身は herdr の既定のまま。右端にホスト名だけ足す
+# タブバーの位置や中身はherdrの既定のまま。右端にホスト名だけ足す
 tab_bar_right = [{ type = "hostname" }]
 
 [experimental]
-# 日本語入力中でも prefix のあとのキーが効くよう、prefix の間だけ英字入力に切り替える
+# 日本語入力中でもprefixのあとのキーが効くよう、prefixの間だけ英字入力に切り替える
 switch_ascii_input_source_in_prefix = true
-# Claude Code と Codex の入力欄で、日本語入力の候補ウインドウがカーソルに付いてくるようにする
+# Claude CodeとCodexの入力欄で、日本語入力の候補ウインドウがカーソルに付いてくるようにする
 reveal_hidden_cursor_for_cjk_ime = true
 cjk_ime_agents = ["claude", "codex"]

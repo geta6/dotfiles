@@ -1,4 +1,4 @@
 .DS_Store
 env*
-# 非公開の設定は iCloud の Mise にあり、mise.local.toml はそこへのリンク
+# 非公開の設定はiCloudのMiseにあり、mise.local.tomlはそこへのリンク
 mise.local.toml

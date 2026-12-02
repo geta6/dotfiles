@@ -1,7 +1,7 @@
-# htop の設定（~/.config/htop/htoprc にコピーする）
-# htop は終了時にこのファイルを全項目で書き直すので、リポジトリには既定から変えた項目だけを置き、
-# 書かなかった項目は htop の既定値になる。画面で設定を変えたら、変えた項目だけをここに写す
-# CPU メーターの段組みは CPU のコア数で既定が変わるので、マシンに任せて書かない
+# htopの設定（~/.config/htop/htoprcにコピーする）
+# htopは終了時にこのファイルを全項目で書き直すので、リポジトリには既定から変えた項目だけを置き、
+# 書かなかった項目はhtopの既定値になる。画面で設定を変えたら、変えた項目だけをここに写す
+# CPUメーターの段組みはCPUのコア数で既定が変わるので、マシンに任せて書かない
 
 # この書式（v3）で読ませる。書かないと古い書式として読まれる
 config_reader_min_version=3
@@ -9,7 +9,7 @@ config_reader_min_version=3
 # ユーザーランドのスレッドも一覧に出す（既定は隠す）
 hide_userland_threads=0
 
-# 画面は Main だけにする（既定にある I/O の画面は作らない）。列と並び順は既定と同じ
+# 画面はMainだけにする（既定にあるI/Oの画面は作らない）。列と並び順は既定と同じ
 screen:Main=PID USER PRIORITY NICE M_VIRT M_RESIDENT STATE PERCENT_CPU PERCENT_MEM TIME Command
 .sort_key=PERCENT_CPU
 .sort_direction=-1

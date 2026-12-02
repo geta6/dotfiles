@@ -1,10 +1,10 @@
-# ripgrep の設定（~/.config/ripgrep/config にリンクし、RIPGREP_CONFIG_PATH で読ませる）
-# 1行に1つの引数を書く。.gitignore・隠しファイル・バイナリは rg の既定で除外される
+# ripgrepの設定（~/.config/ripgrep/configにリンクし、RIPGREP_CONFIG_PATHで読ませる）
+# 1行に1つの引数を書く。.gitignore・隠しファイル・バイナリはrgの既定で除外される
 
-# ag と同じく、小文字だけなら大文字小文字を区別しない
+# agと同じく、小文字だけなら大文字小文字を区別しない
 --smart-case
 
-# git リポジトリの外でも node_modules やロックファイルを検索しない
+# gitリポジトリの外でもnode_modulesやロックファイルを検索しない
 --glob=!node_modules/
 --glob=!package-lock.json
 --glob=!yarn.lock

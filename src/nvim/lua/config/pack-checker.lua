@@ -1,6 +1,6 @@
 -- プラグインの更新があるかを1日1回バックグラウンドで確かめ、あれば通知する
--- 要らなくなったら init.lua の require('config.pack-checker') の行を消すだけで外せる
--- :PackCheck で、間隔に関係なく今すぐ確かめる
+-- 要らなくなったらinit.luaのrequire('config.pack-checker')の行を消すだけで外せる
+-- :PackCheckで、間隔に関係なく今すぐ確かめる
 
 local interval = 24 * 60 * 60
 -- 最後に確かめた時刻は、このファイルの更新時刻で持つ
@@ -16,7 +16,7 @@ local function touch()
   if file then file:close() end
 end
 
--- 各プラグインのリモートの最新のコミットを git ls-remote で取り、入っている版と比べる
+-- 各プラグインのリモートの最新のコミットをgit ls-remoteで取り、入っている版と比べる
 local function check(opts)
   opts = opts or {}
   if not opts.force and not due() then return end
@@ -38,7 +38,7 @@ local function check(opts)
   end
 
   for _, plugin in ipairs(plugins) do
-    -- version を書いていなければ既定のブランチ（HEAD）と比べる。ブランチ名を書いたらそのブランチと比べる
+    -- versionを書いていなければ既定のブランチ（HEAD）と比べる。ブランチ名を書いたらそのブランチと比べる
     local ref = type(plugin.spec.version) == 'string' and plugin.spec.version or 'HEAD'
     vim.system({ 'git', 'ls-remote', plugin.spec.src, ref }, { text = true }, function(res)
       local sha = res.code == 0 and res.stdout:match('^(%x+)') or nil

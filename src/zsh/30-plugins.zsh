@@ -1,5 +1,5 @@
-# antidote でプラグインを読み込む。一覧は plugins.txt
-# plugins.txt を変えたときだけ静的なバンドルを作り直し、ふだんはバンドルを source するだけにする
+# antidoteでプラグインを読み込む。一覧はplugins.txt
+# plugins.txtを変えたときだけ静的なバンドルを作り直し、ふだんはバンドルをsourceするだけにする
 () {
   local list=~/.config/zsh/plugins.txt
   local bundle=${XDG_CACHE_HOME:-~/.cache}/zsh/plugins.zsh
@@ -13,5 +13,5 @@
   source $bundle
 }
 
-# pure（plugins.txt で fpath に入れてある）
+# pure（plugins.txtでfpathに入れてある）
 autoload -Uz promptinit && promptinit && prompt pure
