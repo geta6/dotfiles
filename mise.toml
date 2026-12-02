@@ -84,7 +84,8 @@ min_version = "2026.11.0"
 "~/.gitconfig" = "src/gitconfig"
 "~/.gitignore" = "src/gitignore"
 "~/.config/ripgrep/config" = "src/ripgrep/config"
-"~/.config/zed/settings.json" = "src/zed/settings.json"
+# Zed は設定を自分でも書き換えるので、リポジトリのキーだけを書き込む（merge）。Zed が書いたキーは手元のファイルにだけ残る
+"~/.config/zed/settings.json/shared" = { source = "src/zed/settings.json", merge = true, format = "jsonc" }
 "~/.config/gh/config.yml" = "src/gh/config.yml"  # 認証の hosts.yml は入れない
 # htop は終了時に設定を書き直すので、リンクを壊さないようコピーにする（変えたらリポジトリ側に写す）
 "~/.config/htop/htoprc" = { source = "src/htop/htoprc", mode = "copy" }

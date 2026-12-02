@@ -1,5 +1,8 @@
 // Zed settings
 // Defaults: `zed: open default settings`
+// ここに書いたキーだけを mise が ~/.config/zed/settings.json に書き込む（merge）。
+// Zed が自分で書くキー（モデルの選択、エージェントの許可など）は ~/.config/zed/settings.json にだけ残り、リポジトリには入らない。
+// ここにあるキーを Zed の設定画面で変えても、次の mise bootstrap でこのファイルの値に戻るので、変えるときはこのファイルを直す。
 {
 	// Window / behavior
 	"default_open_behavior": "new_window",
@@ -47,13 +50,7 @@
 	// AI
 	"agent": {
 		"dock": "right",
-		"threads_sidebar": { "position": "right" },
-		"default_model": {
-			"provider": "openai-subscribed",
-			"model": "gpt-6-luna",
-			"enable_thinking": true,
-			"effort": "medium"
-		}
+		"threads_sidebar": { "position": "right" }
 	},
 	"edit_predictions": { "provider": "none" },
 	"agent_servers": {
