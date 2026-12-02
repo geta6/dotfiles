@@ -1,4 +1,4 @@
-# gh の設定。ここに書いたキーだけを mise が ~/.config/gh/config.yml に書き込む（merge）
-# gh が自分で書くキー（gh config set など）は手元のファイルにだけ残る。既定値から変えるものだけを書く
+# ghの設定。ここに書いたキーだけをmiseが~/.config/gh/config.ymlに書き込む（merge）
+# ghが自分で書くキー（gh config setなど）は手元のファイルにだけ残る。既定値から変えるものだけを書く
 aliases:
   co: pr checkout

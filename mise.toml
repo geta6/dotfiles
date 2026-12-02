@@ -1,12 +1,12 @@
-# macOS の環境構築。パッケージ、dotfiles、macOS の設定をここで宣言し、mise bootstrap で適用する
-# 手順は README.md
+# macOSの環境構築。パッケージ、dotfiles、macOSの設定をここで宣言し、mise bootstrapで適用する
+# 手順はREADME.md
 
 min_version = "2026.11.0"
 
 [bootstrap.packages]
 # CLI
 "brew:antidote" = "latest"
-"brew:biome" = "latest"               # JS/TS の lint・formatter。プロジェクトでは package.json で版を固定する
+"brew:biome" = "latest"               # JS/TSのlint・formatter。プロジェクトではpackage.jsonで版を固定する
 "brew:binutils" = "latest"
 "brew:cloudflared" = "latest"
 "brew:coreutils" = "latest"
@@ -17,10 +17,10 @@ min_version = "2026.11.0"
 "brew:gh" = "latest"
 "brew:gifsicle" = "latest"
 "brew:git" = "latest"
-"brew:git-lfs" = "latest"             # src/git/config で LFS のフィルタを必須にしている
+"brew:git-lfs" = "latest"             # src/git/configでLFSのフィルタを必須にしている
 "brew:gnu-sed" = "latest"
 "brew:grep" = "latest"
-"brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版は brew-cask:handbrake-app）
+"brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版はbrew-cask:handbrake-app）
 "brew:herdr" = "latest"
 "brew:htop" = "latest"
 "brew:imagemagick" = "latest"
@@ -50,7 +50,7 @@ min_version = "2026.11.0"
 "brew-cask:codex" = "latest"
 "brew-cask:discord" = "latest"
 "brew-cask:figma" = "latest"
-"brew-cask:font-jetbrains-maple-mono" = "latest" # Zed のエディタとターミナルのフォント
+"brew-cask:font-jetbrains-maple-mono" = "latest" # Zedのエディタとターミナルのフォント
 "brew-cask:gcloud-cli" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:google-drive" = "latest"
@@ -66,7 +66,7 @@ min_version = "2026.11.0"
 "brew-cask:webcatalog" = "latest"
 "brew-cask:zed" = "latest"
 
-# App Store（280 Blocker は mas で入らないので [tasks.bootstrap] で App Store を開く）
+# App Store（280 Blockerはmasで入らないので[tasks.bootstrap]でApp Storeを開く）
 "mas:361285480" = "latest"  # Keynote
 "mas:361304891" = "latest"  # Numbers
 "mas:361309726" = "latest"  # Pages
@@ -85,19 +85,19 @@ min_version = "2026.11.0"
 "~/.config/git/config" = "src/git/config"
 "~/.config/git/ignore" = "src/git/ignore"
 "~/.config/ripgrep/config" = "src/ripgrep/config"
-# Zed は設定を自分でも書き換えるので、リポジトリのキーだけを書き込む（merge）。Zed が書いたキーは手元のファイルにだけ残る
+# Zedは設定を自分でも書き換えるので、リポジトリのキーだけを書き込む（merge）。Zedが書いたキーは手元のファイルにだけ残る
 "~/.config/zed/settings.json/shared" = { source = "src/zed/settings.json", merge = true, format = "jsonc" }
-# gh も設定を自分で書き換えるので merge にする。認証の hosts.yml は入れない
+# ghも設定を自分で書き換えるのでmergeにする。認証のhosts.ymlは入れない
 "~/.config/gh/config.yml/shared" = { source = "src/gh/config.yml", merge = true }
-# htop は終了時に設定を書き直すので、リンクを壊さないようコピーにする（変えたらリポジトリ側に写す）
+# htopは終了時に設定を書き直すので、リンクを壊さないようコピーにする（変えたらリポジトリ側に写す）
 "~/.config/htop/htoprc" = { source = "src/htop/htoprc", mode = "copy" }
 "~/.config/herdr/config.toml" = "src/herdr/config.toml"
 "~/.ssh/config" = "src/ssh/config"
 "~/.hushlogin" = "src/hushlogin"
-# docker が currentContext を書き換えるのでコピーにする
+# dockerがcurrentContextを書き換えるのでコピーにする
 "~/.docker/config.json" = { source = "lib/docker-config.json", mode = "copy" }
 
-# 以前の dotfiles が置いていたファイル。今は使わないので、どのマシンでも消す
+# 以前のdotfilesが置いていたファイル。今は使わないので、どのマシンでも消す
 "~/.gitconfig" = { mode = "absent" }
 "~/.gitignore" = { mode = "absent" }
 "~/.agignore" = { mode = "absent" }
@@ -105,7 +105,7 @@ min_version = "2026.11.0"
 "~/.asdfrc" = { mode = "absent" }
 "~/.gemrc" = { mode = "absent" }
 
-# ~/.zshrc は [dotfiles] で管理し、mise の有効化は src/zsh/20-mise.zsh で行う
+# ~/.zshrcは[dotfiles]で管理し、miseの有効化はsrc/zsh/20-mise.zshで行う
 [bootstrap.mise_shell_activate]
 zsh = false
 
@@ -162,14 +162,14 @@ TrackpadFourFingerHorizSwipeGesture = 2
 TrackpadFourFingerVertSwipeGesture = 2
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
-# キーリピートを速くする。システムが小数（real）で保存し直すので、keyboard の表（整数で書く）ではなく小数で宣言する
+# キーリピートを速くする。システムが小数（real）で保存し直すので、keyboardの表（整数で書く）ではなく小数で宣言する
 KeyRepeat = 2.0
 InitialKeyRepeat = 25.0
 AppleShowAllExtensions = true          # すべての拡張子を表示する
 AppleMiniaturizeOnDoubleClick = false  # タイトルバーのダブルクリックでしまわない
 "com.apple.trackpad.scaling" = 3.0     # 軌跡の速さ（最速）
 
-# ウインドウ: 壁紙クリックでデスクトップを表示しない、端へのドラッグでタイル配置しない（Magnet を使う）
+# ウインドウ: 壁紙クリックでデスクトップを表示しない、端へのドラッグでタイル配置しない（Magnetを使う）
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
 EnableStandardClickToShowDesktop = false
 EnableTilingByEdgeDrag = false
@@ -191,13 +191,13 @@ ShowSeconds = true
 [bootstrap.hooks]
 post-defaults = "killall Dock Finder 2>/dev/null || true"
 
-# 宣言で書けない手順。mise bootstrap のたびに最後に走るので、何度実行しても同じ結果になるように書く
+# 宣言で書けない手順。mise bootstrapのたびに最後に走るので、何度実行しても同じ結果になるように書く
 [tasks.bootstrap]
 run = [
   "mkdir -p ~/Developer ~/Sites ~/.ssh/config.d && chmod 700 ~/.ssh ~/.ssh/config.d",
-  # Terminal.app の既定プロファイルが Iceberg でなければ取り込む
+  # Terminal.appの既定プロファイルがIcebergでなければ取り込む
   "plutil -extract 'Default Window Settings' raw ~/Library/Preferences/com.apple.Terminal.plist 2>/dev/null | grep -qx Iceberg || open lib/Iceberg.terminal",
-  # 280 Blocker は mas で入らないので、/Applications になければ App Store を開く
+  # 280 Blockerはmasで入らないので、/ApplicationsになければApp Storeを開く
   "ls -d /Applications/*280* >/dev/null 2>&1 || open 'macappstore://itunes.apple.com/app/id1071235820'",
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
   "cd ~ && mise install",

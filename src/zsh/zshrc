@@ -1,5 +1,5 @@
 # ~/.zshrc
-# 設定の本体は ~/.config/zsh/*.zsh（リポジトリの src/zsh）にあり、ファイル名の番号順に読み込む
+# 設定の本体は ~/.config/zsh/*.zsh（リポジトリのsrc/zsh）にあり、ファイル名の番号順に読み込む
 for rc in ~/.config/zsh/*.zsh(N); do
   source $rc
 done

@@ -1,6 +1,6 @@
 # 関数
 
-# cd したら ls する
+# cdしたらlsする
 chpwd() {
   ls
 }

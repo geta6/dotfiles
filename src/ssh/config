@@ -1,14 +1,14 @@
-# ssh の設定（~/.ssh/config にリンクする）
+# sshの設定（~/.ssh/configにリンクする）
 # 同じ項目は先に読んだ値が使われるので、ホストごとの設定を先に読み、全体の既定値は最後に置く
 
-# ホストごとの設定（iCloud の Mise/ssh から1ファイルずつリンクする）。*.conf だけを読む
+# ホストごとの設定（iCloudのMise/sshから1ファイルずつリンクする）。*.confだけを読む
 Include config.d/*.conf
-# colima の VM への接続（colima が作る）
+# colimaのVMへの接続（colimaが作る）
 Include ~/.colima/ssh_config
 
 Host *
-  # 鍵のパスフレーズを macOS のキーチェーンに保存し、ssh-agent に自動で登録する
-  # UseKeychain は Apple の ssh だけの項目なので、ほかの ssh で読んでもエラーにしない
+  # 鍵のパスフレーズをmacOSのキーチェーンに保存し、ssh-agentに自動で登録する
+  # UseKeychainはAppleのsshだけの項目なので、ほかのsshで読んでもエラーにしない
   IgnoreUnknown UseKeychain
   UseKeychain yes
   AddKeysToAgent yes

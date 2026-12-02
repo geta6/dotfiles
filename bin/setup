@@ -1,6 +1,6 @@
 #!/bin/zsh
-# 新しい Mac の初回セットアップ。mise が入るまでを受け持ち、以降は mise bootstrap に任せる
-# パッケージや設定の中身は mise.toml だけに書き、ここには書かない。何度実行しても同じ結果になる
+# 新しいMacの初回セットアップ。miseが入るまでを受け持ち、以降はmise bootstrapに任せる
+# パッケージや設定の中身はmise.tomlだけに書き、ここには書かない。何度実行しても同じ結果になる
 set -eu
 
 REPO=https://github.com/geta6/dotfiles.git
@@ -15,12 +15,12 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 cd $DIR
 mise trust
 
-# iCloud に非公開の設定があればリンクする（なければ公開分だけを適用する）
+# iCloudに非公開の設定があればリンクする（なければ公開分だけを適用する）
 [[ -f $PRIVATE && ! -e mise.local.toml ]] && ln -s $PRIVATE mise.local.toml
 [[ -e mise.local.toml ]] && mise trust mise.local.toml
 
 mise bootstrap --dry-run
-if read -q "?この内容で適用しますか [y/N] "; then
+if read -q "?この内容で適用しますか[y/N] "; then
   echo
   mise bootstrap
 fi

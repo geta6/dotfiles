@@ -1,8 +1,8 @@
 // Zed settings
 // Defaults: `zed: open default settings`
-// ここに書いたキーだけを mise が ~/.config/zed/settings.json に書き込む（merge）。
-// Zed が自分で書くキー（モデルの選択、エージェントの許可など）は ~/.config/zed/settings.json にだけ残り、リポジトリには入らない。
-// ここにあるキーを Zed の設定画面で変えても、次の mise bootstrap でこのファイルの値に戻るので、変えるときはこのファイルを直す。
+// ここに書いたキーだけをmiseが~/.config/zed/settings.jsonに書き込む（merge）。
+// Zedが自分で書くキー（モデルの選択、エージェントの許可など）は~/.config/zed/settings.jsonにだけ残り、リポジトリには入らない。
+// ここにあるキーをZedの設定画面で変えても、次のmise bootstrapでこのファイルの値に戻るので、変えるときはこのファイルを直す。
 {
 	// Window / behavior
 	"default_open_behavior": "new_window",
@@ -18,7 +18,7 @@
 		"dark": "Iceberg Dark"
 	},
 	"icon_theme": "Material Icon Theme",
-	// テーマとアイコン、Biome の言語サーバーは拡張機能。新しいマシンでは起動時に入れる
+	// テーマとアイコン、Biomeの言語サーバーは拡張機能。新しいマシンでは起動時に入れる
 	"auto_install_extensions": {
 		"iceberg-theme": true,
 		"material-icon-theme": true,
