@@ -1,20 +1,23 @@
+# 関数
+
 # cd したら ls する
 chpwd() {
   ls
 }
 
-# プロセスを名前で探す
+# プロセスを名前で探す（コマンドライン全体から、大文字小文字を区別せずに）
 psx() {
-  ps ax | grep -v grep | grep -i $1
+  pgrep -ilf -- "$1"
 }
 
-# プロセスを名前で探し、1つずつ確認して kill する
+# プロセスを名前で探し、1つずつ確認して強制終了する
 killgrep() {
-  local p
-  for p in $(ps -ef | grep -v grep | grep "$1" | awk 'NR>1' | awk '{ print $2 }'); do
-    echo -n "kill: $(ps $p | tail -1) [Y/n]:"
+  local pid
+  for pid in $(pgrep -f -- "$1"); do
+    (( pid == $$ )) && continue
+    echo -n "kill: $(ps -o pid=,command= -p $pid) [y/N]: "
     if read -q; then
-      kill -s KILL "$p"
+      kill -KILL $pid
       echo ' Kill'
     else
       echo ' Abort'
@@ -24,5 +27,5 @@ killgrep() {
 
 # カレントディレクトリのファイル数と容量
 count() {
-  echo $(( $(ls -l | wc -l) - 1 )) $(du -sh $@)
+  echo $(( $(ls -l | wc -l) - 1 )) $(du -sh "$@")
 }
