@@ -6,4 +6,6 @@ vim.g.maplocalleader = '\\'
 require('config.options')
 require('config.keymaps')
 require('config.plugins')
+-- プラグインの更新の通知（外すときはこの行を消す）
+require('config.pack-checker')
 require('config.lsp')
