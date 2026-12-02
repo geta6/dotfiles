@@ -1,0 +1,104 @@
+# git の設定（~/.config/git/config にリンクする）。グローバルな除外は同じディレクトリの ignore
+# 既定値から変えるものだけを書く。非公開の設定は最後に読む config.local に置く
+
+[user]
+  name = geta6
+  email = 665440+geta6@users.noreply.github.com
+
+[core]
+  editor = nvim
+  pager = less -FXRS -x2
+  # 日本語のファイル名を \343\201... のようにエスケープせずに表示する
+  quotepath = false
+
+[init]
+  defaultBranch = main
+
+[alias]
+  # 状態・差分
+  st = status
+  dc = diff --cached
+  staged = diff --cached
+  unstaged = diff
+  # ブランチ間で変わったファイル（git dbr main..branch）
+  dbr = diff --name-status
+  # コミットで変わったファイル
+  cf = show --pretty=format: --name-only
+  sh = show --pretty=format: --name-only
+  ls = ls-tree -r --name-only HEAD
+
+  # ログ
+  l = log --graph --pretty=format:'%Cred%h%Creset %an: %s - %Creset %C(yellow)%d%Creset %Cgreen(%cr)%Creset' --abbrev-commit --date=relative
+  lg = log --graph --pretty=oneline --abbrev-commit --decorate
+  count = shortlog -sn
+  # 今日の自分のコミット
+  day = "!sh -c 'git log --reverse --no-merges --branches=* --date=local --after=\"today 0:0AM\" --author=\"$(git config --get user.name)\"'"
+
+  # 記録・取り消し
+  a = add
+  ci = commit
+  cam = commit -am
+  amend = commit --amend -C HEAD
+  undo = reset --soft HEAD~1
+  unstage = reset HEAD
+
+  # ブランチ
+  b = branch
+  br = branch -v
+  co = checkout
+  track = checkout -t
+  # マージ済みのブランチと、消えたリモートブランチを片付ける
+  cleanup = "!git remote prune origin && git gc && git branch --merged | grep -v '*' | xargs -I % git branch -d %"
+  # fork 元（upstream）に追従する
+  update = !git fetch upstream && git rebase upstream/$(git rev-parse --abbrev-ref HEAD)
+
+  # stash
+  sw = stash push
+  sp = stash pop
+  sl = stash list
+
+[fetch]
+  # 消えたリモートブランチの追跡を自動で片付ける
+  prune = true
+
+[push]
+  # 今のブランチを同じ名前で push し、初回は追跡ブランチも作る
+  default = current
+  autoSetupRemote = true
+
+[diff]
+  algorithm = histogram
+
+[merge]
+  # 衝突箇所に、両側に加えて元の内容も出す
+  conflictStyle = zdiff3
+
+[apply]
+  whitespace = nowarn
+
+[grep]
+  lineNumber = true
+
+[color "branch"]
+  current = green bold
+  local = green
+  remote = red bold
+
+[color "diff"]
+  meta = yellow bold
+  frag = magenta bold
+
+[color "status"]
+  added = green bold
+  changed = yellow bold
+  untracked = red
+
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
+# 非公開の設定（iCloud の Mise からリンク）。ファイルがなければ無視される。最後に読むので上の値を上書きできる
+[include]
+  path = ~/.config/git/config.local

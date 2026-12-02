@@ -17,7 +17,7 @@ min_version = "2026.11.0"
 "brew:gh" = "latest"
 "brew:gifsicle" = "latest"
 "brew:git" = "latest"
-"brew:git-lfs" = "latest"             # src/gitconfig で LFS のフィルタを必須にしている
+"brew:git-lfs" = "latest"             # src/git/config で LFS のフィルタを必須にしている
 "brew:gnu-sed" = "latest"
 "brew:grep" = "latest"
 "brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版は brew-cask:handbrake-app）
@@ -81,8 +81,8 @@ min_version = "2026.11.0"
 "~/.config/zsh" = "src/zsh"
 "~/.config/mise/config.toml" = "src/mise/config.toml"
 "~/.config/nvim" = "src/nvim"
-"~/.gitconfig" = "src/gitconfig"
-"~/.gitignore" = "src/gitignore"
+"~/.config/git/config" = "src/git/config"
+"~/.config/git/ignore" = "src/git/ignore"
 "~/.config/ripgrep/config" = "src/ripgrep/config"
 # Zed は設定を自分でも書き換えるので、リポジトリのキーだけを書き込む（merge）。Zed が書いたキーは手元のファイルにだけ残る
 "~/.config/zed/settings.json/shared" = { source = "src/zed/settings.json", merge = true, format = "jsonc" }
@@ -95,6 +95,14 @@ min_version = "2026.11.0"
 "~/.hushlogin" = "src/hushlogin"
 # docker が currentContext を書き換えるのでコピーにする
 "~/.docker/config.json" = { source = "lib/docker-config.json", mode = "copy" }
+
+# 以前の dotfiles が置いていたファイル。今は使わないので、どのマシンでも消す
+"~/.gitconfig" = { mode = "absent" }
+"~/.gitignore" = { mode = "absent" }
+"~/.agignore" = { mode = "absent" }
+"~/.tmux.conf" = { mode = "absent" }
+"~/.asdfrc" = { mode = "absent" }
+"~/.gemrc" = { mode = "absent" }
 
 # ~/.zshrc は [dotfiles] で管理し、mise の有効化は src/zsh/20-mise.zsh で行う
 [bootstrap.mise_shell_activate]

@@ -36,7 +36,7 @@ mise trust mise.local.toml
 
 | iCloud の Mise | リンク先 |
 |---|---|
-| `gitconfig.local` | `~/.gitconfig.local`（`src/gitconfig` が include する。なければ無視される） |
+| `gitconfig.local` | `~/.config/git/config.local`（`src/git/config` が include する。なければ無視される） |
 | `ssh/*` | `~/.ssh/conf.d/*`（`src/ssh/config` が Include する）。秘密鍵は置かない |
 
 リンクがなければ公開分だけが適用される。
