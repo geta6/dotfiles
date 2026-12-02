@@ -194,7 +194,7 @@ post-defaults = "killall Dock Finder 2>/dev/null || true"
 # 宣言で書けない手順。mise bootstrap のたびに最後に走るので、何度実行しても同じ結果になるように書く
 [tasks.bootstrap]
 run = [
-  "mkdir -p ~/Developer ~/Sites ~/.ssh/conf.d && chmod 700 ~/.ssh ~/.ssh/conf.d",
+  "mkdir -p ~/Developer ~/Sites ~/.ssh/config.d && chmod 700 ~/.ssh ~/.ssh/config.d",
   # Terminal.app の既定プロファイルが Iceberg でなければ取り込む
   "plutil -extract 'Default Window Settings' raw ~/Library/Preferences/com.apple.Terminal.plist 2>/dev/null | grep -qx Iceberg || open lib/Iceberg.terminal",
   # 280 Blocker は mas で入らないので、/Applications になければ App Store を開く
