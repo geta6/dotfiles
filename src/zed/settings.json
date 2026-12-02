@@ -40,7 +40,15 @@
 	// Files
 	"file_scan_exclusions": ["**/node_modules", "..."],
 	"file_types": {
-		"JSON": [".lintstagedrc", ".huskyrc", "apple-app-site-association"]
+		"JSON": [".lintstagedrc", ".huskyrc", "apple-app-site-association"],
+		"Git Config": ["**/git/config"],
+		"Git Ignore": ["**/git/ignore"],
+		"SSH Config": [
+			"**/.ssh/config",
+			"**/.ssh/config.d/*.conf",
+			"**/ssh/config",
+			"**/ssh/config.d/*.conf"
+		]
 	},
 
 	// Panels / terminal
