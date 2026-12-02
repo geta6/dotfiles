@@ -1,0 +1,26 @@
+#!/bin/zsh
+# 新しい Mac の初回セットアップ。mise が入るまでを受け持ち、以降は mise bootstrap に任せる
+# パッケージや設定の中身は mise.toml だけに書き、ここには書かない。何度実行しても同じ結果になる
+set -eu
+
+REPO=https://github.com/geta6/dotfiles.git
+DIR=$HOME/Developer/dotfiles
+PRIVATE="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Mise/mise.local.toml"
+
+[[ -x /opt/homebrew/bin/brew ]] || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+(( $+commands[mise] )) || brew install mise
+
+[[ -d $DIR/.git ]] || git clone $REPO $DIR
+cd $DIR
+mise trust
+
+# iCloud に非公開の設定があればリンクする（なければ公開分だけを適用する）
+[[ -f $PRIVATE && ! -e mise.local.toml ]] && ln -s $PRIVATE mise.local.toml
+[[ -e mise.local.toml ]] && mise trust mise.local.toml
+
+mise bootstrap --dry-run
+if read -q "?この内容で適用しますか [y/N] "; then
+  echo
+  mise bootstrap
+fi

@@ -1,0 +1,9 @@
+Include conf.d/*
+Include ~/.colima/ssh_config
+
+Host *
+  # 初めてのホストの鍵は自動で登録し、登録済みの鍵が変わったら接続を拒否する
+  StrictHostKeyChecking accept-new
+  IgnoreUnknown UseKeychain,AddKeysToAgent
+  AddKeysToAgent yes
+  UseKeychain yes

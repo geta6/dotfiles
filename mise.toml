@@ -1,0 +1,193 @@
+# macOS の環境構築。パッケージ、dotfiles、macOS の設定をここで宣言し、mise bootstrap で適用する
+# 手順は README.md
+
+min_version = "2026.11.0"
+
+[bootstrap.packages]
+# CLI
+"brew:antidote" = "latest"
+"brew:biome" = "latest"               # JS/TS の lint・formatter。プロジェクトでは package.json で版を固定する
+"brew:binutils" = "latest"
+"brew:cloudflared" = "latest"
+"brew:coreutils" = "latest"
+"brew:diffutils" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:findutils" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:gifsicle" = "latest"
+"brew:git" = "latest"
+"brew:git-lfs" = "latest"             # src/gitconfig で LFS のフィルタを必須にしている
+"brew:gnu-sed" = "latest"
+"brew:grep" = "latest"
+"brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版は brew-cask:handbrake-app）
+"brew:herdr" = "latest"
+"brew:htop" = "latest"
+"brew:imagemagick" = "latest"
+"brew:mas" = "latest"
+"brew:mise" = "latest"
+"brew:moreutils" = "latest"
+"brew:neovim" = "latest"
+"brew:ripgrep" = "latest"
+"brew:svgo" = "latest"
+"brew:tig" = "latest"
+"brew:trash" = "latest"
+"brew:unar" = "latest"
+
+# コンテナ（colima）
+"brew:colima" = "latest"
+"brew:docker" = "latest"
+"brew:docker-buildx" = "latest"
+"brew:docker-compose" = "latest"
+
+# アプリ
+"brew-cask:ankerwork" = "latest"
+"brew-cask:appcleaner" = "latest"
+"brew-cask:font-plemol-jp-nf" = "latest" # Zed とターミナルのフォント（PlemolJP35 Console NF）
+"brew-cask:launchbar" = "latest"
+"brew-cask:monitorcontrol" = "latest"
+"brew-cask:resolutionator" = "latest"
+"brew-cask:shottr" = "latest"
+"brew-cask:the-unarchiver" = "latest"
+"brew-cask:transmission" = "latest"
+"brew-cask:transmit" = "latest"
+"brew-cask:webcatalog" = "latest"
+"brew-cask:zed" = "latest"
+"brew-cask:chatgpt" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:claude-code" = "latest"
+"brew-cask:codex" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:figma" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:google-drive" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:slack" = "latest"
+
+# App Store（280 Blocker は mas で入らないので [tasks.bootstrap] で App Store を開く）
+"mas:361285480" = "latest"  # Keynote
+"mas:361304891" = "latest"  # Numbers
+"mas:361309726" = "latest"  # Pages
+"mas:441258766" = "latest"  # Magnet
+"mas:497799835" = "latest"  # Xcode
+"mas:955848755" = "latest"  # Theine
+"mas:1295203466" = "latest" # Windows App
+"mas:1463298887" = "latest" # Userscripts
+"mas:1532419400" = "latest" # MeetingBar
+
+[dotfiles]
+"~/.zshrc" = "src/zsh/zshrc"
+"~/.config/zsh" = "src/zsh"
+"~/.config/mise/config.toml" = "src/mise/config.toml"
+"~/.config/nvim" = "src/nvim"
+"~/.gitconfig" = "src/gitconfig"
+"~/.gitignore" = "src/gitignore"
+"~/.config/ripgrep/config" = "src/ripgrep/config"
+"~/.config/zed/settings.json" = "src/zed/settings.json"
+"~/.config/gh/config.yml" = "src/gh/config.yml"  # 認証の hosts.yml は入れない
+# htop は終了時に設定を書き直すので、リンクを壊さないようコピーにする（変えたらリポジトリ側に写す）
+"~/.config/htop/htoprc" = { source = "src/htop/htoprc", mode = "copy" }
+"~/.config/herdr/config.toml" = "src/herdr/config.toml"
+"~/.ssh/config" = "src/ssh/config"
+"~/.hushlogin" = "src/hushlogin"
+# docker が currentContext を書き換えるのでコピーにする
+"~/.docker/config.json" = { source = "lib/docker-config.json", mode = "copy" }
+
+# ~/.zshrc は [dotfiles] で管理し、mise の有効化は src/zsh/20-mise.zsh で行う
+[bootstrap.mise_shell_activate]
+zsh = false
+
+# Dock: アプリを置かず、自動で隠す
+[bootstrap.settings.macos.dock]
+apps = []
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide = true
+orientation = "bottom"
+tilesize = 99.0
+showhidden = true
+mouse-over-hilite-stack = true
+# ホットコーナー（4 = デスクトップ、5 = スクリーンセーバ）
+wvous-tr-corner = 4
+wvous-tr-modifier = 0
+wvous-br-corner = 4
+wvous-br-modifier = 0
+wvous-bl-corner = 5
+wvous-bl-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXPreferredViewStyle = "Nlsv"          # リスト表示
+FXDefaultSearchScope = "SCcf"          # 検索は現在のフォルダ
+FXEnableExtensionChangeWarning = false
+NewWindowTarget = "PfHm"               # 新しいウインドウはホーム
+ShowPathbar = true
+ShowStatusBar = true
+ShowSidebar = true
+WarnOnEmptyTrash = false
+_FXSortFoldersFirst = true
+_FXSortFoldersFirstOnDesktop = true
+ShowHardDrivesOnDesktop = false
+ShowExternalHardDrivesOnDesktop = true
+ShowRemovableMediaOnDesktop = true
+ShowMountedServersOnDesktop = true
+
+# トラックパッド: タップでクリック、3本指ドラッグ（スワイプは4本指に寄せる）。反映にはログインし直す
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+TrackpadThreeFingerDrag = true
+TrackpadThreeFingerHorizSwipeGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 0
+TrackpadFourFingerHorizSwipeGesture = 2
+TrackpadFourFingerVertSwipeGesture = 2
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+TrackpadThreeFingerDrag = true
+TrackpadThreeFingerHorizSwipeGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 0
+TrackpadFourFingerHorizSwipeGesture = 2
+TrackpadFourFingerVertSwipeGesture = 2
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+# キーリピートを速くする。システムが小数（real）で保存し直すので、keyboard の表（整数で書く）ではなく小数で宣言する
+KeyRepeat = 2.0
+InitialKeyRepeat = 25.0
+AppleShowAllExtensions = true          # すべての拡張子を表示する
+AppleMiniaturizeOnDoubleClick = false  # タイトルバーのダブルクリックでしまわない
+"com.apple.trackpad.scaling" = 3.0     # 軌跡の速さ（最速）
+
+# ウインドウ: 壁紙クリックでデスクトップを表示しない、端へのドラッグでタイル配置しない（Magnet を使う）
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableStandardClickToShowDesktop = false
+EnableTilingByEdgeDrag = false
+EnableTopTilingByEdgeDrag = false
+EnableTiledWindowMargins = false
+
+# 日本語入力: ライブ変換を切る、¥ キーで \ を入力する
+[bootstrap.settings.macos.defaults."com.apple.inputmethod.Kotoeri"]
+JIMPrefLiveConversionKey = false
+JIMPrefConvertWithPunctuationKey = false
+JIMPrefCharacterForYenKey = 1
+
+# メニューバーの時計: 曜日、午前午後、秒を表示する
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
+ShowDayOfWeek = true
+ShowAMPM = true
+ShowSeconds = true
+
+[bootstrap.hooks]
+post-defaults = "killall Dock Finder 2>/dev/null || true"
+
+# 宣言で書けない手順。mise bootstrap のたびに最後に走るので、何度実行しても同じ結果になるように書く
+[tasks.bootstrap]
+run = [
+  "mkdir -p ~/Developer ~/Sites ~/.ssh/conf.d && chmod 700 ~/.ssh ~/.ssh/conf.d",
+  # Terminal.app の既定プロファイルが Iceberg でなければ取り込む
+  "plutil -extract 'Default Window Settings' raw ~/Library/Preferences/com.apple.Terminal.plist 2>/dev/null | grep -qx Iceberg || open lib/Iceberg.terminal",
+  # 280 Blocker は mas で入らないので、/Applications になければ App Store を開く
+  "ls -d /Applications/*280* >/dev/null 2>&1 || open 'macappstore://itunes.apple.com/app/id1071235820'",
+  # ~/.config/mise/config.toml（グローバル）のツールを入れる
+  "cd ~ && mise install",
+]
