@@ -12,7 +12,7 @@
 | `src/nvim/`            | nvimの設定。プラグインはnvim本体のvim.packで入れ、版を`nvim-pack-lock.json`に記録する                                                                                                                    |
 | `src/zed/`、`src/gh/`  | Zedとghの設定。リポジトリに書いたキーだけを手元の設定ファイルに書き込む（merge）                                                                                                                         |
 | `src/htop/`            | htopの設定。htopが終了時に書き直すので、リンクではなくコピーする                                                                                                                                         |
-| `src/`のほか           | herdr、ripgrep、sshなどの設定。それぞれの置き場所にリンクする                                                                                                                                            |
+| `src/`のほか           | tmux、ripgrep、sshなどの設定。それぞれの置き場所にリンクする                                                                                                                                             |
 | `lib/`                 | Terminal.appのIcebergプロファイル、dockerの設定                                                                                                                                                          |
 | `.luarc.json`          | Zedなどでnvimの設定を開いたときのlua-language-serverの設定                                                                                                                                               |
 
