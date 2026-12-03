@@ -8,26 +8,29 @@
 	"default_open_behavior": "new_window",
 	"cli_default_open_behavior": "new_window",
 	"when_closing_with_no_tabs": "close_window",
-	"base_keymap": "VSCode",
 	"multi_cursor_modifier": "cmd_or_ctrl",
 
 	// Appearance
 	"theme": {
-		"mode": "dark",
+		"mode": "system",
 		"light": "Iceberg Light",
 		"dark": "Iceberg Dark"
 	},
 	"icon_theme": "Material Icon Theme",
-	// テーマとアイコン、Biomeの言語サーバーは拡張機能。新しいマシンでは起動時に入れる
+	// テーマとアイコン、言語の対応は拡張機能。新しいマシンでは起動時に入れる
 	"auto_install_extensions": {
 		"iceberg-theme": true,
 		"material-icon-theme": true,
-		"biome": true
+		"biome": true,
+		// dotfilesのファイルの色分け（下のfile_typesのGit Config・SSH Configもこの2つが持つ言語）
+		"git-firefly": true,
+		"ssh-config": true,
+		"tmux": true,
+		"toml": true,
+		"lua": true
 	},
-	"ui_font_size": 16,
 	"buffer_font_family": "SOROEMONO",
 	"buffer_font_size": 12,
-	"buffer_line_height": "comfortable",
 
 	// Editor
 	"tab_size": 2,
@@ -40,7 +43,6 @@
 	// Files
 	"file_scan_exclusions": ["**/node_modules", "..."],
 	"file_types": {
-		"JSON": [".lintstagedrc", ".huskyrc", "apple-app-site-association"],
 		"Git Config": ["**/git/config"],
 		"Git Ignore": ["**/git/ignore"],
 		"SSH Config": [
@@ -51,8 +53,7 @@
 		]
 	},
 
-	// Panels / terminal
-	"project_panel": { "dock": "left" },
+	// Terminal
 	"terminal": { "font_family": "SOROEMONO" },
 
 	// AI
