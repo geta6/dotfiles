@@ -14,4 +14,8 @@
 }
 
 # pure（plugins.txtでfpathに入れてある）
+# 色の役割をtmuxとlualineにそろえる（成功は緑、補助の情報は灰青）。
+# 名前や番号で指定し、色の値は端末のIcebergプロファイルに任せる（greenは#b4be82、8番は#6b7089）
+zstyle :prompt:pure:prompt:success color green
+zstyle :prompt:pure:git:branch color 8
 autoload -Uz promptinit && promptinit && prompt pure
