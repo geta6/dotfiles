@@ -21,7 +21,6 @@ min_version = "2026.11.0"
 "brew:gnu-sed" = "latest"
 "brew:grep" = "latest"
 "brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版はbrew-cask:handbrake-app）
-"brew:herdr" = "latest"
 "brew:htop" = "latest"
 "brew:imagemagick" = "latest"
 "brew:mas" = "latest"
@@ -31,6 +30,7 @@ min_version = "2026.11.0"
 "brew:ripgrep" = "latest"
 "brew:svgo" = "latest"
 "brew:tig" = "latest"
+"brew:tmux" = "latest"
 "brew:trash" = "latest"
 "brew:unar" = "latest"
 "brew:zoxide" = "latest"
@@ -90,7 +90,7 @@ min_version = "2026.11.0"
 "~/.config/gh/config.yml/shared" = { source = "src/gh/config.yml", merge = true }
 # htopは終了時に設定を書き直すので、リンクを壊さないようコピーにする（変えたらリポジトリ側に写す）
 "~/.config/htop/htoprc" = { source = "src/htop/htoprc", mode = "copy" }
-"~/.config/herdr/config.toml" = "src/herdr/config.toml"
+"~/.config/tmux/tmux.conf" = "src/tmux/tmux.conf"
 "~/.ssh/config" = "src/ssh/config"
 "~/.hushlogin" = "src/hushlogin"
 # dockerがcurrentContextを書き換えるのでコピーにする
@@ -101,6 +101,7 @@ min_version = "2026.11.0"
 "~/.gitignore" = { mode = "absent" }
 "~/.agignore" = { mode = "absent" }
 "~/.tmux.conf" = { mode = "absent" }
+"~/.config/herdr/config.toml" = { mode = "absent" }
 "~/.asdfrc" = { mode = "absent" }
 "~/.gemrc" = { mode = "absent" }
 
