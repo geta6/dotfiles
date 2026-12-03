@@ -6,7 +6,7 @@ min_version = "2026.11.0"
 [bootstrap.packages]
 # CLI
 "brew:antidote" = "latest"
-"brew:biome" = "latest"               # JS/TSのlint・formatter。プロジェクトではpackage.jsonで版を固定する
+"brew:biome" = "latest"       # JS/TSのlint・formatter。プロジェクトではpackage.jsonで版を固定する
 "brew:binutils" = "latest"
 "brew:cloudflared" = "latest"
 "brew:coreutils" = "latest"
@@ -17,10 +17,10 @@ min_version = "2026.11.0"
 "brew:gh" = "latest"
 "brew:gifsicle" = "latest"
 "brew:git" = "latest"
-"brew:git-lfs" = "latest"             # src/git/configでLFSのフィルタを必須にしている
+"brew:git-lfs" = "latest"     # src/git/configでLFSのフィルタを必須にしている
 "brew:gnu-sed" = "latest"
 "brew:grep" = "latest"
-"brew:handbrake" = "latest"           # HandBrakeCLI（アプリ版はbrew-cask:handbrake-app）
+"brew:handbrake" = "latest"   # HandBrakeCLI（アプリ版はbrew-cask:handbrake-app）
 "brew:htop" = "latest"
 "brew:imagemagick" = "latest"
 "brew:mas" = "latest"
@@ -54,11 +54,13 @@ min_version = "2026.11.0"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:google-drive" = "latest"
 "brew-cask:launchbar" = "latest"
+"brew-cask:macmediakeyforwarder" = "latest" # メディアキーをSpotifyに送る
 "brew-cask:monitorcontrol" = "latest"
 "brew-cask:notion" = "latest"
 "brew-cask:resolutionator" = "latest"
 "brew-cask:shottr" = "latest"
 "brew-cask:slack" = "latest"
+"brew-cask:spotify" = "latest"
 "brew-cask:the-unarchiver" = "latest"
 "brew-cask:transmission" = "latest"
 "brew-cask:transmit" = "latest"
@@ -109,14 +111,11 @@ min_version = "2026.11.0"
 [bootstrap.mise_shell_activate]
 zsh = false
 
-# Dock: アプリを置かず、自動で隠す
-[bootstrap.settings.macos.dock]
-apps = []
-
+# Dock: 自動で隠す
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 autohide = true
 orientation = "bottom"
-tilesize = 99.0
+tilesize = 96.0
 showhidden = true
 mouse-over-hilite-stack = true
 # ホットコーナー（4 = デスクトップ、5 = スクリーンセーバ）
@@ -165,9 +164,9 @@ TrackpadFourFingerVertSwipeGesture = 2
 # キーリピートを速くする。システムが小数（real）で保存し直すので、keyboardの表（整数で書く）ではなく小数で宣言する
 KeyRepeat = 2.0
 InitialKeyRepeat = 25.0
-AppleShowAllExtensions = true          # すべての拡張子を表示する
-AppleMiniaturizeOnDoubleClick = false  # タイトルバーのダブルクリックでしまわない
-"com.apple.trackpad.scaling" = 3.0     # 軌跡の速さ（最速）
+AppleShowAllExtensions = true         # すべての拡張子を表示する
+AppleMiniaturizeOnDoubleClick = false # タイトルバーのダブルクリックでしまわない
+"com.apple.trackpad.scaling" = 3.0    # 軌跡の速さ（最速）
 
 # ウインドウ: 壁紙クリックでデスクトップを表示しない、端へのドラッグでタイル配置しない（Magnetを使う）
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
