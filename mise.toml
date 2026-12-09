@@ -187,6 +187,11 @@ ShowDayOfWeek = true
 ShowAMPM = true
 ShowSeconds = true
 
+# アクセシビリティのズーム: Control+スクロールで画面を拡大する（修飾キーは既定のControlのままなので書かない）。
+# このドメインは保護されていて、ターミナルにフルディスクアクセスがないと書き込めない。反映にはログインし直す
+[bootstrap.settings.macos.defaults."com.apple.universalaccess"]
+closeViewScrollWheelToggle = true
+
 [bootstrap.hooks]
 post-defaults = "killall Dock Finder 2>/dev/null || true"
 
