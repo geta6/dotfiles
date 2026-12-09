@@ -43,6 +43,7 @@ min_version = "2026.11.0"
 
 # アプリ
 "brew-cask:ankerwork" = "latest"
+"brew-cask:antigravity" = "latest"
 "brew-cask:appcleaner" = "latest"
 "brew-cask:chatgpt" = "latest"
 "brew-cask:claude" = "latest"
