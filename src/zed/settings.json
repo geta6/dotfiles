@@ -53,7 +53,9 @@
 		]
 	},
 
-	// Terminal
+	// Panels / terminal
+	// ファイル（プロジェクトパネル）は左、AI（Agent Panel）は右に分ける。既定に任せると右に出ることがあったので明示する
+	"project_panel": { "dock": "left" },
 	"terminal": { "font_family": "SOROEMONO" },
 
 	// AI
