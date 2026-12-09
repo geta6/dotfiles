@@ -208,7 +208,18 @@ run = [
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
   "cd ~ && mise install",
   { task = "soroemono" },
+  { task = "zed-iceberg" },
 ]
+
+# ZedのテーマIcebergは自作の拡張（geta6/zed-iceberg）。拡張のレジストリに載るまで（zed-industries/extensions#8526）、
+# cloneしてテーマのファイルをZedのユーザーテーマ（~/.config/zed/themes）にリンクする。
+# レジストリに載ったら、auto_install_extensionsのiceberg-themeで入るので、このタスクとリンクを外す（同じ名前のテーマが2つになる）
+[tasks.zed-iceberg]
+run = """
+[ -d ~/Developer/zed-iceberg ] || git clone https://github.com/geta6/zed-iceberg.git ~/Developer/zed-iceberg
+mkdir -p ~/.config/zed/themes
+ln -sfn ~/Developer/zed-iceberg/themes/iceberg.json ~/.config/zed/themes/iceberg.json
+"""
 
 # ZedのフォントSOROEMONOはHomebrewにないので、Releasesのzipを検証して~/Library/Fontsに置く。
 # 版を上げるときはversionとsha256を書き換える
