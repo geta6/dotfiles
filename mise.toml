@@ -8,7 +8,6 @@ min_version = "2026.11.0"
 "brew:antidote" = "latest"
 "brew:biome" = "latest"       # JS/TSのlint・formatter。プロジェクトではpackage.jsonで版を固定する
 "brew:binutils" = "latest"
-"brew:cloudflared" = "latest"
 "brew:coreutils" = "latest"
 "brew:diffutils" = "latest"
 "brew:ffmpeg" = "latest"
