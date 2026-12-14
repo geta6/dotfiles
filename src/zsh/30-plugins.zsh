@@ -19,5 +19,6 @@
 zstyle :prompt:pure:prompt:success color green
 zstyle :prompt:pure:git:branch color 8
 autoload -Uz promptinit && promptinit && prompt pure
-# 右端に、プロンプトを出した時刻（時:分:秒）を補助の色で出す。前のコマンドが終わった時刻の目安になる
-RPROMPT='%F{8}%*%f'
+# プロンプトを出した時刻（時:分:秒）を、フォルダとgitの行の右端に補助の色で出す。前のコマンドが終わった時刻の目安になる。
+# RPROMPTは入力の行にしか出ないので、カーソルを1行上げて書き、元の行に戻す（%{…%}は幅に数えない）
+RPROMPT=$'%{\e[1A%}%F{8}%*%f%{\e[1B%}'
