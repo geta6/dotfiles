@@ -1,6 +1,6 @@
 # グローバルなツール（~/.config/mise/config.tomlにリンクする）
 [tools]
-node = "lts"
+node = "latest"
 pnpm = "latest"
 rust = "stable"
 yarn = "1"
