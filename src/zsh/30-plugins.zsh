@@ -19,3 +19,5 @@
 zstyle :prompt:pure:prompt:success color green
 zstyle :prompt:pure:git:branch color 8
 autoload -Uz promptinit && promptinit && prompt pure
+# 右端に、プロンプトを出した時刻（時:分:秒）を補助の色で出す。前のコマンドが終わった時刻の目安になる
+RPROMPT='%F{8}%*%f'
