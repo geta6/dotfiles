@@ -22,3 +22,4 @@ else
 fi
 
 (( $+commands[htop] )) && alias top=htop
+(( $+commands[gcloud] )) && alias gal='gcloud auth login'
