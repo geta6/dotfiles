@@ -200,8 +200,7 @@ post-defaults = "killall Dock Finder 2>/dev/null || true"
 [tasks.bootstrap]
 run = [
   "mkdir -p ~/Developer ~/Sites ~/.ssh/config.d && chmod 700 ~/.ssh ~/.ssh/config.d",
-  # Terminal.appの既定プロファイルがIcebergでなければ取り込む
-  "plutil -extract 'Default Window Settings' raw ~/Library/Preferences/com.apple.Terminal.plist 2>/dev/null | grep -qx Iceberg || open lib/Iceberg.terminal",
+  { task = "terminal-iceberg" },
   # 280 Blockerはmasで入らないので、/ApplicationsになければApp Storeを開く
   "ls -d /Applications/*280* >/dev/null 2>&1 || open 'macappstore://itunes.apple.com/app/id1071235820'",
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
@@ -209,6 +208,49 @@ run = [
   { task = "sfmono-square" },
   { task = "zed-iceberg" },
 ]
+
+# Terminal.appのプロファイルIcebergを、lib/Iceberg.terminalと同じ中身にして既定にする。違うときだけ取り込み直す。
+# Terminalの設定画面で変えた分もここで戻るので、変えるときはlib/Iceberg.terminalに写す。
+# 起動中のTerminalは設定を自分で持っていて、defaultsで書いても拾わない。openで取り込むと同じ名前は「Iceberg 1」と複製される。
+# そこでAppleScriptで今のIcebergを消してから取り込む。消すと使用中のタブが別のプロファイルに落ちるので、取り込んだ後で付け直す
+[tasks.terminal-iceberg]
+run = '''
+live=$(defaults export com.apple.Terminal - 2>/dev/null | plutil -extract 'Window Settings.Iceberg' xml1 -o - - 2>/dev/null)
+repo=$(plutil -convert xml1 -o - lib/Iceberg.terminal)
+default=$(defaults read com.apple.Terminal 'Default Window Settings' 2>/dev/null)
+startup=$(defaults read com.apple.Terminal 'Startup Window Settings' 2>/dev/null)
+[ "$live" = "$repo" ] && [ "$default" = Iceberg ] && [ "$startup" = Iceberg ] && exit 0
+osascript - "$PWD/lib/Iceberg.terminal" <<'EOF'
+on run argv
+  tell application "Terminal"
+    set oldIds to id of every window
+    set inUse to {}
+    repeat with w in every window
+      repeat with i from 1 to count of tabs of w
+        if name of current settings of tab i of w is "Iceberg" then set end of inUse to {id of w, i}
+      end repeat
+    end repeat
+    if exists settings set "Iceberg" then delete settings set "Iceberg"
+    do shell script "open -g " & quoted form of (item 1 of argv)
+    repeat 100 times
+      if exists settings set "Iceberg" then exit repeat
+      delay 0.1
+    end repeat
+    set default settings to settings set "Iceberg"
+    set startup settings to settings set "Iceberg"
+    repeat with u in inUse
+      set current settings of tab (item 2 of u) of window id (item 1 of u) to settings set "Iceberg"
+    end repeat
+    -- 取り込みで開いたウインドウを閉じる
+    delay 0.5
+    set newIds to id of every window
+    repeat with newId in newIds
+      if oldIds does not contain (contents of newId) then close window id (contents of newId)
+    end repeat
+  end tell
+end run
+EOF
+'''
 
 # SF Mono Square（SF Mono + Migu 1M + Nerd Fonts）。SF Monoは再配布できないので、tapのformulaが手元で合成する（初回は数分かかる）。
 # formulaがHomebrewの内部（Utils::Curl）を使っていてmiseのbrew:ではビルドできないので、[bootstrap.packages]ではなく本物のbrewで入れる。
