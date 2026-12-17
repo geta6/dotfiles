@@ -29,8 +29,8 @@
 		"toml": true,
 		"lua": true
 	},
-	"buffer_font_family": "SOROEMONO",
-	"buffer_font_size": 12,
+	"buffer_font_family": "SF Mono Square",
+	"buffer_font_size": 13,
 
 	// Editor
 	"tab_size": 2,
@@ -56,7 +56,7 @@
 	// Panels / terminal
 	// ファイル（プロジェクトパネル）は左、AI（Agent Panel）は右に分ける。既定に任せると右に出ることがあったので明示する
 	"project_panel": { "dock": "left" },
-	"terminal": { "font_family": "SOROEMONO" },
+	"terminal": { "font_family": "SF Mono Square" },
 
 	// AI
 	"agent": {

@@ -207,8 +207,25 @@ run = [
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
   "cd ~ && mise install",
   { task = "soroemono" },
+  { task = "sfmono-square" },
   { task = "zed-iceberg" },
 ]
+
+# SF Mono Square（SF Mono + Migu 1M + Nerd Fonts）。SF Monoは再配布できないので、tapのformulaが手元で合成する（初回は数分かかる）。
+# formulaがHomebrewの内部（Utils::Curl）を使っていてmiseのbrew:ではビルドできないので、[bootstrap.packages]ではなく本物のbrewで入れる。
+# 版を上げるときはbrew upgrade sfmono-squareしてからこのタスクを走らせる。
+# フォントはshare/fontsに置かれるだけなので~/Library/Fontsに写す。リンクだとmacOSがフォントとして認識しないのでコピーにする
+[tasks.sfmono-square]
+run = """
+src=/opt/homebrew/opt/sfmono-square/share/fonts
+[ -d "$src" ] || brew install delphinus/sfmono-square/sfmono-square
+mkdir -p ~/Library/Fonts
+for f in "$src"/SFMonoSquare*; do
+  dst=~/Library/Fonts/${f##*/}
+  # 以前のリンクや古い版は置き換える（-Lがないとリンクは中身が同じに見えて残る）
+  [ ! -L "$dst" ] && cmp -s "$f" "$dst" || { rm -f "$dst" && cp "$f" "$dst"; }
+done
+"""
 
 # ZedのテーマIcebergは自作の拡張（geta6/zed-iceberg）。拡張のレジストリに載るまで（zed-industries/extensions#8526）、
 # cloneしてテーマのファイルをZedのユーザーテーマ（~/.config/zed/themes）にリンクする。
