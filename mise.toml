@@ -207,7 +207,6 @@ run = [
   "ls -d /Applications/*280* >/dev/null 2>&1 || open 'macappstore://itunes.apple.com/app/id1071235820'",
   # ~/.config/mise/config.toml（グローバル）のツールを入れる
   "cd ~ && mise install",
-  { task = "soroemono" },
   { task = "sfmono-square" },
   { task = "zed-iceberg" },
 ]
@@ -226,6 +225,19 @@ for f in "$src"/SFMonoSquare*; do
   # 以前のリンクや古い版は置き換える（-Lがないとリンクは中身が同じに見えて残る）
   [ ! -L "$dst" ] && cmp -s "$f" "$dst" || { rm -f "$dst" && cp "$f" "$dst"; }
 done
+# ビルドにしか使わないパッケージを消す。残すとpython@3.15が付いてきて、python3がmacOS標準のものから入れ替わる。
+# brewは「ビルドに必要」として削除を拒むので--ignore-dependenciesで消すが、ほかのパッケージを壊さないよう、
+# 依存として入っていて、インストール済みのどれからも使われていないもの（leaves）だけを対象にする。次のbrew upgradeで入り直す
+leaves=$(brew leaves --installed-as-dependency)
+removed=
+for f in fontforge fonttools pod2man; do
+  if echo "$leaves" | grep -qx "$f"; then
+    brew uninstall --ignore-dependencies "$f"
+    removed=1
+  fi
+done
+# 3つだけが使っていた依存（python@3.15、pangoなど）も消す
+[ -z "$removed" ] || brew autoremove
 """
 
 # ZedのテーマIcebergは自作の拡張（geta6/zed-iceberg）。拡張のレジストリに載るまで（zed-industries/extensions#8526）、
@@ -236,19 +248,4 @@ run = """
 [ -d ~/Developer/zed-iceberg ] || git clone https://github.com/geta6/zed-iceberg.git ~/Developer/zed-iceberg
 mkdir -p ~/.config/zed/themes
 ln -sfn ~/Developer/zed-iceberg/themes/iceberg.json ~/.config/zed/themes/iceberg.json
-"""
-
-# ZedのフォントSOROEMONOはHomebrewにないので、Releasesのzipを検証して~/Library/Fontsに置く。
-# 版を上げるときはversionとsha256を書き換える
-[tasks.soroemono]
-env = { version = "2.0.0", sha256 = "b137decc684a1dcb1921ad7b38e6b4acf54ba95c2e9b4b451c312045a5f01043" }
-run = """
-marker=~/Library/Fonts/.soroemono-version
-[ "$(cat "$marker" 2>/dev/null)" = "$version" ] && exit 0
-tmp=$(mktemp -d)
-curl -fsSL -o "$tmp/s.zip" "https://github.com/qrac/soroemono/releases/download/$version/SOROEMONO_v$version.zip"
-echo "$sha256  $tmp/s.zip" | shasum -a 256 -c -
-unzip -oqj "$tmp/s.zip" 'SOROEMONO-*.ttf' -d ~/Library/Fonts
-echo "$version" > "$marker"
-rm -rf "$tmp"
 """
