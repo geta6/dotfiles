@@ -23,3 +23,6 @@ fi
 
 (( $+commands[htop] )) && alias top=htop
 (( $+commands[gcloud] )) && alias gal='gcloud auth login'
+
+# 名前付きディレクトリ。長いパスをプロンプトで~vaultと短く出し、cd ~vaultでも移動できる
+hash -d vault=~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Vault
