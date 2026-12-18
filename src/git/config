@@ -19,8 +19,8 @@
   st = status
   a = add
   sw = switch
-  # 既定のブランチ（origin/HEAD、なければmain）に戻って最新にする
-  up = "!f() { b=$(git symbolic-ref --short -q refs/remotes/origin/HEAD); b=${b#origin/}; git switch \"${b:-main}\" && git pull; }; f"
+  # 既定のブランチ（origin/HEAD、なければmain）に戻って最新にする。すでにそのブランチにいればswitchは飛ばす
+  up = "!f() { b=$(git symbolic-ref --short -q refs/remotes/origin/HEAD); b=${b#origin/}; b=${b:-main}; [ \"$(git branch --show-current)\" = \"$b\" ] || git switch \"$b\" || return; git pull; }; f"
   # 直前のコミットに今の変更を足す（メッセージはそのまま）
   amend = commit --amend --no-edit
   # 他人の更新を消さないforce push。amendしたあとに使う
