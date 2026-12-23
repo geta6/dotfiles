@@ -26,6 +26,7 @@ min_version = "2026.11.0"
 "brew:mas" = "latest"
 "brew:mise" = "latest"
 "brew:moreutils" = "latest"
+"brew:mosh" = "latest"         # mosh-serverは接続のたびにssh越しに起動される（PATHはsrc/zsh/zshenv）
 "brew:neovim" = "latest"
 "brew:ripgrep" = "latest"
 "brew:svgo" = "latest"
@@ -80,6 +81,7 @@ min_version = "2026.11.0"
 "mas:1532419400" = "latest" # MeetingBar
 
 [dotfiles]
+"~/.zshenv" = "src/zsh/zshenv"
 "~/.zshrc" = "src/zsh/zshrc"
 "~/.config/zsh" = "src/zsh"
 "~/.config/mise/config.toml" = "src/mise/config.toml"

@@ -1,0 +1,7 @@
+# ~/.zshenv
+# 対話でないシェルでも読まれるので、最小限だけ書く。ふだんの設定は~/.zshrcから読む
+# moshはssh越しに（.zshrcを読まずに）mosh-serverを起動するので、HomebrewのコマンドをPATHに入れておく
+if [[ -n $SSH_CONNECTION && -d /opt/homebrew/bin ]]; then
+  typeset -U path
+  path+=(/opt/homebrew/bin)
+fi
