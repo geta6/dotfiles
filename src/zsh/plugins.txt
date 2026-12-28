@@ -1,12 +1,12 @@
 # antidoteのプラグイン一覧。順番に意味がある
 # 補完定義をfpathに足してからcompinitする（belak/zsh-utilsのcompletionがcompinitを呼ぶ）
-zsh-users/zsh-completions path:src kind:fpath
-sindresorhus/pure kind:fpath
-belak/zsh-utils path:completion
+zsh-users/zsh-completions path:src kind:fpath pin:80894dac232285a66df20c75ad21310640ffcb7d
+sindresorhus/pure kind:fpath pin:cac55d0b531a0db72294c9bba9453dfa6374c59d
+belak/zsh-utils path:completion pin:be71275c50506bf2dbedfd21c0fb5adcc5847c92
 
 # fzf-tabはcompinitの後、ウィジェットを包むプラグインより前に読む
-Aloxaf/fzf-tab
-zdharma-continuum/history-search-multi-word
-zsh-users/zsh-autosuggestions
+Aloxaf/fzf-tab pin:24105b15714bfec37989ed5c5b6e60f572253019
+zdharma-continuum/history-search-multi-word pin:55d8e061d52f4aa26aac8915d920d3b4f5649429
+zsh-users/zsh-autosuggestions pin:85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
 # syntax-highlightingは最後に読む
-zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-syntax-highlighting pin:e6683f20e5c38d3e5447f45845d04ddda75d0f23
