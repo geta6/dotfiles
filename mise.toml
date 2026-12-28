@@ -213,7 +213,12 @@ run = [
   "cd ~ && mise install",
   { task = "sfmono-square" },
   { task = "zed-iceberg" },
+  { task = "extras" },
 ]
+
+# 宣言にないのに入っているパッケージや設定ファイルを報告する（消さない）。残すものはlib/extras-ignoreに書く
+[tasks.extras]
+run = "bin/extras"
 
 # Terminal.appのプロファイルIcebergを、lib/Iceberg.terminalと同じ中身にして既定にする。違うときだけ取り込み直す。
 # Terminalの設定画面で変えた分もここで戻るので、変えるときはlib/Iceberg.terminalに写す。

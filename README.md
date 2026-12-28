@@ -39,6 +39,10 @@ security add-generic-password -U -a "$USER" -s github-public-token -w
   - 設定ファイルだけなら`mise dot apply`）
   - 状態の確認は`mise bootstrap status`、`mise dot status`
 - 消したパッケージやmacOSの設定は手で消す
+  - 宣言にないのに残っているものは`mise run extras`で分かる（報告だけ、`mise bootstrap`の最後にも出る）
+  - 残すと決めたものは`lib/extras-ignore`に書く
+  - `~/.config`とホーム直下は初回の状態から増えたものだけ出る（`mise run extras --accept`で記録し直す）
+  - macOSの設定は対象外
 - Zedとghの設定を変えるときはリポジトリのファイルを直す
   - アプリ設定はmiseで上書きされる、アプリにしかない設定はそのまま残る
 - htopの設定を画面で変えたら、`src/htop/htoprc`に写す

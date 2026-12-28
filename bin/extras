@@ -1,0 +1,145 @@
+#!/bin/zsh -f
+# 宣言にないのにこのMacにあるものを報告する。消したり変えたりはしない
+#   mise run extras            報告する
+#   mise run extras --accept   ~/.configとホーム直下の今の状態を既知として記録し直す
+#
+# 残すと決めたものは lib/extras-ignore に書く。公開したくない名前は、iCloudのmise.local.tomlの隣のextras-ignoreに書く
+# ~/.configとホーム直下はアプリが勝手に作るものが多いので、初回に記録した状態から増えたものだけを出す
+setopt extended_glob null_glob pipe_fail
+cd "${0:A:h:h}" || exit 1
+
+known_file=${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/extras-known
+accept=0
+case ${1-} in
+  '') ;;
+  --accept) accept=1 ;;
+  *) echo "usage: mise run extras [--accept]" >&2; exit 2 ;;
+esac
+
+# 無視リスト。1行に「種類:名前」で、名前にはglobが使える。# から後ろは理由
+ignore=()
+private=mise.local.toml
+for f in lib/extras-ignore ${private:A:h}/extras-ignore; do
+  [[ -f $f ]] || continue
+  while IFS= read -r line || [[ -n $line ]]; do
+    line=${line%%\#*}
+    line=${${line##[[:space:]]#}%%[[:space:]]#}
+    [[ -n $line ]] && ignore+=($line)
+  done < $f
+done
+
+found=0 failed=0
+
+# report 種類 名前 [補足]
+report() {
+  local pattern
+  for pattern in $ignore; do [[ $1:$2 == ${~pattern} ]] && return; done
+  print -r -- "  $1:$2${3:+  ($3)}"
+  (( ++found ))
+}
+# 調べられなかったものを「過剰なし」に見せない
+skip() { print -r -- "  $1: could not check" >&2; (( ++failed )); }
+
+packages=$(mise bootstrap packages status --json 2>/dev/null) || packages=
+dots=$(mise dot status --json 2>/dev/null) || dots=
+agents=$(mise bootstrap macos launchd-agents status --json 2>/dev/null) || agents=
+
+# declared マネージャー: 宣言したパッケージ名
+declared() {
+  [[ -n $packages ]] &&
+    jq -r --arg m "$1" '.[$m].packages[]? | select(.desired_state == "present") | .package' <<< $packages
+}
+
+echo "Not declared:"
+
+# Homebrew。ほかの依存として入っているものは数えない
+if want=$(declared brew) && have=$(brew leaves 2>/dev/null); then
+  want_list=(${(f)want})
+  for name in ${(f)have}; do (( ${want_list[(Ie)$name]} )) || report brew $name; done
+else
+  skip brew
+fi
+if want=$(declared brew-cask) && have=$(brew list --cask --full-name -1 2>/dev/null); then
+  want_list=(${(f)want})
+  for name in ${(f)have}; do (( ${want_list[(Ie)$name]} )) || report brew-cask $name; done
+else
+  skip brew-cask
+fi
+# 何も入れていないtap
+if have=$(brew tap 2>/dev/null) && formulae=$(brew list --formula --full-name -1 2>/dev/null) &&
+  casks=$(brew list --cask --full-name -1 2>/dev/null); then
+  installed=(${(f)formulae} ${(f)casks})
+  for name in ${(f)have}; do
+    [[ $name == homebrew/* ]] && continue
+    used=(${(M)installed:#$name/*})
+    (( $#used )) || report tap $name "nothing installed from it"
+  done
+else
+  skip tap
+fi
+
+# App Store
+if want=$(declared mas) && have=$(mas list 2>/dev/null); then
+  want_list=(${(f)want})
+  for line in ${(f)have}; do
+    line=${line##[[:space:]]#}
+    id=${line%%[[:space:]]*}
+    name=${${line#$id}##[[:space:]]#}
+    (( ${want_list[(Ie)$id]} )) || report mas $id ${name%%[[:space:]]#\(*}
+  done
+else
+  skip mas
+fi
+
+# LaunchAgent
+if [[ -n $agents ]] && want=$(jq -r '.launchd.agents[]?.path' <<< $agents); then
+  want_list=(${(f)want})
+  for f in ~/Library/LaunchAgents/*.plist; do
+    (( ${want_list[(Ie)$f]} )) && continue
+    program=$(plutil -extract Program raw -o - $f 2>/dev/null) ||
+      program=$(plutil -extract ProgramArguments.0 raw -o - $f 2>/dev/null) || program=
+    note=
+    [[ $program == /* && ! -e $program ]] && note="missing program: $program"
+    report agent ${f:t:r} $note
+  done
+else
+  skip agent
+fi
+
+if [[ -n $dots ]] && want=$(jq -r '(.files[]? | select(.mode != "absent") | .target), (.edits[]?.path)' <<< $dots); then
+  targets=(${${(f)want}/#\~\//$HOME/})
+
+  # ~/.local/bin。フォルダごとコピーしているので、原本にある名前も宣言したものとして扱う
+  if src=$(jq -r '.files[]? | select(.target == "~/.local/bin") | .origin.source // .source' <<< $dots) &&
+    src=${src/#\~\//$HOME/} && [[ -z $src || -d $src ]]; then
+    for f in ~/.local/bin/*(D); do
+      [[ ${f:t} == .DS_Store ]] && continue
+      [[ -n $src && -e $src/${f:t} ]] || (( ${targets[(Ie)$f]} )) || report bin ${f:t}
+    done
+  else
+    skip bin
+  fi
+
+  # ~/.configとホーム直下。宣言したものと、その親フォルダは除く
+  now=()
+  for f in ~/.config/*(D) ~/.[^.]*; do
+    [[ ${f:t} == .DS_Store ]] && continue
+    children=(${(M)targets:#${(b)f}/*})
+    (( ${targets[(Ie)$f]} || $#children )) && continue
+    [[ $f == $HOME/.config/* ]] && now+=("config:${f:t}") || now+=("home:${f:t}")
+  done
+  if (( accept )) || [[ ! -f $known_file ]]; then
+    mkdir -p ${known_file:h} && print -rl -- $now > $known_file || exit 1
+    echo "  (recorded ${#now} entries in ~/.config and ~ as known: ${known_file/#$HOME/~})"
+  else
+    known=(${(f)"$(<$known_file)"})
+    for item in $now; do (( ${known[(Ie)$item]} )) || report ${item%%:*} ${item#*:}; done
+  fi
+else
+  skip "bin, config, home"
+fi
+
+(( found || failed )) || echo "  none"
+(( found )) && echo "Remove what you do not need. To keep it, add it to mise.toml or lib/extras-ignore (for config and home, mise run extras --accept also works)"
+# 報告だけなので、過剰があっても失敗にしない（mise bootstrapを止めない）
+exit 0

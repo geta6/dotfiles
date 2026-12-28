@@ -1,0 +1,8 @@
+# mise run extrasで報告しないもの。1行に「種類:名前  # 理由」。名前にはglobが使える
+# 種類は brew, brew-cask, tap, mas, agent, bin, config, home
+
+brew:delphinus/sfmono-square/sfmono-square  # [tasks.sfmono-square]で入れている
+agent:com.google.*                          # Google製アプリの自動更新
+agent:sh.brew.colima                        # brew services start colima
+home:.zcompdump*                            # zshの補完のキャッシュ
+home:.claude.json.*                         # Claude Codeが作るバックアップ
