@@ -49,6 +49,7 @@ min_version = "2026.11.0"
 "brew-cask:chatgpt" = "latest"
 "brew-cask:claude" = "latest"
 "brew-cask:claude-code" = "latest"
+"brew-cask:cloudflare-warp" = "latest"
 "brew-cask:codex" = "latest"
 "brew-cask:discord" = "latest"
 "brew-cask:figma" = "latest"
@@ -60,6 +61,7 @@ min_version = "2026.11.0"
 "brew-cask:macmediakeyforwarder" = "latest" # メディアキーをSpotifyに送る
 "brew-cask:monitorcontrol" = "latest"
 "brew-cask:notion" = "latest"
+"brew-cask:obsidian" = "latest"
 "brew-cask:resolutionator" = "latest"
 "brew-cask:shottr" = "latest"
 "brew-cask:slack" = "latest"
@@ -70,6 +72,7 @@ min_version = "2026.11.0"
 "brew-cask:zed" = "latest"
 
 # App Store（280 Blockerはmasで入らないので[tasks.bootstrap]でApp Storeを開く）
+"mas:302584613" = "latest"  # Kindle
 "mas:361285480" = "latest"  # Keynote
 "mas:361304891" = "latest"  # Numbers
 "mas:361309726" = "latest"  # Pages
@@ -79,6 +82,7 @@ min_version = "2026.11.0"
 "mas:1295203466" = "latest" # Windows App
 "mas:1463298887" = "latest" # Userscripts
 "mas:1532419400" = "latest" # MeetingBar
+"mas:6757801838" = "latest" # RunCatNeo
 
 [dotfiles]
 "~/.zshenv" = "src/zsh/zshenv"
