@@ -96,6 +96,8 @@
 		},
 		"JSON": { "formatter": { "language_server": { "name": "biome" } } },
 		"JSONC": { "formatter": { "language_server": { "name": "biome" } } },
-		"CSS": { "formatter": { "language_server": { "name": "biome" } } }
+		"CSS": { "formatter": { "language_server": { "name": "biome" } } },
+		// 内蔵のPrettierが表の桁を揃えてしまい、それだけを切る設定がないので、保存時の整形ごと止める
+		"Markdown": { "format_on_save": "off" }
 	}
 }
